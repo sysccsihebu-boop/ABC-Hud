@@ -1,0 +1,77 @@
+-- โหลด Rayfield UI Library
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+-- สร้าง หน้าต่าง UI (Window)
+local Window = Rayfield:CreateWindow({
+   Name = "ABC HUD",
+   LoadingTitle = "Loading ABC HUD...",
+   LoadingSubtitle = "by Assistant",
+   ConfigurationSaving = {
+      Enabled = false
+   }
+})
+
+-- สร้าง Tab หลักสำหรับรวมฟังก์ชัน
+local MainTab = Window:CreateTab("Main", 4483362458)
+
+---------------------------------------------------------
+-- ฟังก์ชันที่ 1: ฟาร์มก้าวอัตโนมัติ (Orange Orb)
+---------------------------------------------------------
+local autoOrange = false
+
+MainTab:CreateToggle({
+   Name = "ฟาร์มก้าวอัตโนมัติ",
+   CurrentValue = false,
+   Flag = "Toggle_OrangeOrb",
+   Callback = function(Value)
+      autoOrange = Value
+      if autoOrange then
+         task.spawn(function()
+            while autoOrange do
+               local args = {
+                   "collectOrb",
+                   "Orange Orb",
+                   "City"
+               }
+               game:GetService("ReplicatedStorage"):WaitForChild("rEvents"):WaitForChild("orbEvent"):FireServer(unpack(args))
+               task.wait(0.1)
+            end
+         end)
+      end
+   end,
+})
+
+---------------------------------------------------------
+-- ฟังก์ชันที่ 2: ฟาร์มเพชรอัตโนมัติ (Gem)
+---------------------------------------------------------
+local autoGem = false
+
+MainTab:CreateToggle({
+   Name = "ฟาร์มเพชรอัตโนมัติ",
+   CurrentValue = false,
+   Flag = "Toggle_Gem",
+   Callback = function(Value)
+      autoGem = Value
+      if autoGem then
+         task.spawn(function()
+            while autoGem do
+               local args = {
+                   "collectOrb",
+                   "Gem",
+                   "City"
+               }
+               game:GetService("ReplicatedStorage"):WaitForChild("rEvents"):WaitForChild("orbEvent"):FireServer(unpack(args))
+               task.wait(0.1)
+            end
+         end)
+      end
+   end,
+})
+
+-- แจ้งเตือนเมื่อโหลดสคริปต์เสร็จสิ้น
+Rayfield:Notify({
+   Title = "ABC HUD Loaded!",
+   Content = "ระบบฟาร์มพร้อมใช้งานแล้ว",
+   Duration = 4,
+   Image = 4483362458,
+})
